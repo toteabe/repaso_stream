@@ -11,7 +11,7 @@ public record Cliente(@Id Integer id,
                       String apellido2,
                       String ciudad,
                       Integer categoria,
-                      Set<Pedido> pedidos) implements Serializable {
+                      Set<Pedido> pedidos) {
 
     public void addPedido(Pedido pedido) {
         this.pedidos.add(pedido);

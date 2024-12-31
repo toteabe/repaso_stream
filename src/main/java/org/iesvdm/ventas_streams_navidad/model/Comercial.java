@@ -11,7 +11,7 @@ public record Comercial(@Id Integer id,
                         String apellido2,
                         Double comision,
                         Set<Pedido> pedidos
-                        ) implements Serializable {
+                        ) {
 
     public void addPedido(Pedido pedido) {
         this.pedidos.add(pedido);

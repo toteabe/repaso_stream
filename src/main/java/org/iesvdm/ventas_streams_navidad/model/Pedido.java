@@ -11,5 +11,5 @@ public record Pedido(@Id Integer id,
                      Double total,
                      LocalDate fecha,
                      AggregateReference<Comercial,Integer> comercial,
-                     AggregateReference<Cliente, Integer> cliente) implements Serializable {
+                     AggregateReference<Cliente, Integer> cliente) {
 }
