@@ -13,7 +13,7 @@ import static org.iesvdm.ventas_streams_navidad.cache.UtilCache.*;
 
 public interface ClienteRepository extends ListCrudRepository<Cliente, Integer> {
 
-    @Cacheable(CLIENTES_BY_NOMBRE_CACHE)
+    @Cacheable(CLIENTES_CACHE)
     List<Cliente> findByNombre(String nombre);
 
     @Cacheable(CLIENTE_CACHE)

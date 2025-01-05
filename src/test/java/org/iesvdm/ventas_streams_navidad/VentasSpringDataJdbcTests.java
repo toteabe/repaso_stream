@@ -1,5 +1,6 @@
 package org.iesvdm.ventas_streams_navidad;
 
+import org.iesvdm.ventas_streams_navidad.cache.UtilCache;
 import org.iesvdm.ventas_streams_navidad.model.Cliente;
 import org.iesvdm.ventas_streams_navidad.model.Comercial;
 import org.iesvdm.ventas_streams_navidad.model.Pedido;
@@ -26,6 +27,9 @@ public class VentasSpringDataJdbcTests {
 
     @Autowired
     PedidoRepository pedRepo;
+
+    @Autowired
+    UtilCache utilCache;
 
     //    @Order(0)
     @Test
@@ -75,7 +79,6 @@ public class VentasSpringDataJdbcTests {
 
         System.out.println(cliente);
 
-
     }
 
     //    @Order(1)
@@ -124,7 +127,7 @@ public class VentasSpringDataJdbcTests {
 
         comercial = comRepo.save(comercial);
 
-
+        System.out.println(comercial);
     }
 
     @Test
@@ -156,6 +159,7 @@ public class VentasSpringDataJdbcTests {
         );
 
         pedido1 = pedRepo.save(pedido1);
+        utilCache.evictFromClienteCache(cliente.id());
 
         pedRepo.findAll().forEach(System.out::println);
 
@@ -168,6 +172,8 @@ public class VentasSpringDataJdbcTests {
         if (optPed.isPresent()) {
 
             Pedido ped = optPed.get();
+
+            System.out.println(ped);
 
             Cliente cliAux = cliRepo.findById(ped.cliente().getId()).orElseThrow();
             System.out.println(cliAux);
