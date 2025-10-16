@@ -127,7 +127,6 @@ class VentasStreamsNavidadApplicationTests {
 
     }
 
-
     /**
      * 8. Devuelve un listado con todos los pedidos que se han realizado.
      * Los pedidos deben estar ordenados por la fecha de realización
